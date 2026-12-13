@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 
 const NAV_ITEMS = [
   { id: "hero", label: "Home" },
-  { id: "about", label: "About" },
   { id: "projects", label: "Works" },
   { id: "experience", label: "Experiences" },
   { id: "contact", label: "Contact" },
@@ -18,19 +17,28 @@ export default function Navbar() {
     const onScroll = () => {
       setVisible(window.scrollY > 100);
 
-      const sections = NAV_ITEMS.map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[];
-      const scrollPos = window.scrollY + window.innerHeight / 3;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        if (sections[i].offsetTop <= scrollPos) {
-          setActive(NAV_ITEMS[i].id);
-          break;
-        }
+      // Active = the last section whose top has entered the upper 70% of the viewport
+      const scrollPos = window.innerHeight * 0.7;
+      let current = NAV_ITEMS[0].id;
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top <= scrollPos) current = item.id;
       }
+
+      // At the very bottom, the last section wins even if it is short
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = NAV_ITEMS[NAV_ITEMS.length - 1].id;
+      }
+      setActive(current);
     };
 
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   const scrollTo = (id: string) => {
@@ -39,26 +47,22 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`bg-white/90 backdrop-blur-md fixed left-1/2 top-7 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full border-2 border-blue-light  transition-all duration-500 ${
+      className={`fixed left-1/2 top-4 z-50 flex -translate-x-1/2 items-center gap-0.5 rounded-md border border-line bg-white/90 p-1 backdrop-blur-md transition-all duration-500 ${
         visible
           ? "scale-100 opacity-100"
           : "scale-95 opacity-0 pointer-events-none"
       }`}
-      style={{ boxShadow: "4px 4px 0 var(--blue-light)" }}
     >
       {NAV_ITEMS.map((item) => (
         <button
           key={item.id}
           onClick={() => scrollTo(item.id)}
-          className={`relative whitespace-nowrap rounded-full px-5 py-2.5 text-[14px] leading-normal transition-all duration-300 ${
+          className={`relative whitespace-nowrap rounded px-4 py-1.5 text-[13px] leading-normal transition-colors duration-300 ${
             active === item.id
-              ? "bg-blue-soft text-blue-dark font-bold border-2 border-blue-light"
-              : "text-foreground/60 hover:text-blue"
+              ? "bg-blue text-white font-bold"
+              : "font-medium text-text-secondary hover:text-foreground"
           }`}
-          style={{
-            fontFamily: "var(--font-figtree)",
-            ...(active === item.id ? { boxShadow: "3px 3px 0 var(--blue-light)" } : {}),
-          }}
+          style={{ fontFamily: "var(--font-jakarta)" }}
         >
           {item.label}
         </button>

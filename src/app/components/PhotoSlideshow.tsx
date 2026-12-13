@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
-const DEFAULT_PHOTOS = ["/foto-1.png", "/foto-2.png", "/foto-3.png", "/foto-4.png"];
+const DEFAULT_PHOTOS = ["/opt/foto-1.webp", "/opt/foto-2.webp", "/opt/foto-3.webp", "/opt/foto-4.webp"];
 
 interface PhotoSlideshowProps {
   photos?: string[];

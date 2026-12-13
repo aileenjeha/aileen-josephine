@@ -14,12 +14,6 @@ interface ExpandAwardCardProps {
   slideshow?: string[];
 }
 
-const IconTrophy = () => (
-  <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M6 9H4a2 2 0 01-2-2V5a2 2 0 012-2h2m12 6h2a2 2 0 002-2V5a2 2 0 00-2-2h-2M9 21h6m-3-4v4M6 3h12v8a6 6 0 11-12 0V3z" />
-  </svg>
-);
-
 export default function ExpandAwardCard({
   color,
   place,
@@ -30,11 +24,10 @@ export default function ExpandAwardCard({
   img,
   slideshow,
 }: ExpandAwardCardProps) {
-  const [hovered, setHovered] = useState(false);
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
-    if (!slideshow) return;
+    if (!slideshow || slideshow.length < 2) return;
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % slideshow.length);
     }, 3000);
@@ -42,53 +35,24 @@ export default function ExpandAwardCard({
   }, [slideshow]);
 
   return (
-    <div
-      className={`card card-${color} cursor-pointer transition-all duration-500 ease-in-out`}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{
-        transform: hovered ? "scale(1.03) translate(-2px, -2px)" : "scale(1)",
-      }}
-    >
-      {/* Expandable image */}
-      <div
-        className="overflow-hidden transition-all duration-500 ease-in-out"
-        style={{
-          maxHeight: hovered ? "200px" : "0px",
-          opacity: hovered ? 1 : 0,
-        }}
-      >
-        <div className="relative h-[200px] w-full">
+    <div className={`card card-${color}`}>
+      <div className="grid md:grid-cols-[240px_1fr]">
+        <div className="relative min-h-[170px] self-stretch overflow-hidden bg-blue-soft">
           {slideshow ? (
             slideshow.map((src, i) => (
-              <Image key={src} src={src} alt={`${project} ${i + 1}`} fill className={`object-cover transition-opacity duration-700 ${i === current ? "opacity-100" : "opacity-0"}`} style={{ borderRadius: "var(--radius)" }} />
+              <Image key={src} src={src} alt={`${project} ${i + 1}`} fill sizes="240px" className={`object-cover transition-opacity duration-700 ${i === current ? "opacity-100" : "opacity-0"}`} />
             ))
           ) : (
-            <Image src={img} alt={project} fill className="object-cover" style={{ borderRadius: "var(--radius)" }} />
+            <Image src={img} alt={project} fill sizes="240px" className="object-cover" />
           )}
         </div>
-      </div>
 
-      <div className="p-5">
-        <div className="flex items-center gap-2">
-          <span className="text-yellow"><IconTrophy /></span>
-          <span className="text-2xl font-bold text-foreground" style={{ fontFamily: "var(--font-figtree)" }}>{place.includes("Runner") ? place : `${place} Place`}</span>
-        </div>
-        <p className="mt-1 text-sm font-bold text-text-secondary">{comp}</p>
-        <p className="mt-0.5 text-xs text-text-muted">{organizer}</p>
-
-        {/* Expandable description */}
-        <div
-          className="overflow-hidden transition-all duration-500 ease-in-out"
-          style={{
-            maxHeight: hovered ? "120px" : "0px",
-            opacity: hovered ? 1 : 0,
-          }}
-        >
-          <hr className="mt-2 border-t border-gray-200" />
-          <div className="mt-2 max-h-[80px] overflow-y-auto">
-            <p className="text-xs leading-relaxed text-text-muted">{desc}</p>
-          </div>
+        <div className="p-5">
+          <h3 className="text-lg font-bold text-foreground">{place.includes("Runner") ? place : `${place} Place`}</h3>
+          <p className="mt-1 text-[13px] font-bold text-text-secondary">{comp}</p>
+          <p className="mt-0.5 text-xs text-text-muted">{organizer}</p>
+          <hr className="my-3 border-t border-line" />
+          <p className="text-[13px] leading-relaxed text-text-secondary">{desc}</p>
         </div>
       </div>
     </div>

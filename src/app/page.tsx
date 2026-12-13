@@ -1,8 +1,10 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Navbar from "./components/Navbar";
 import Tabs from "./components/Tabs";
+import HeroPhotos from "./components/HeroPhotos";
 import PhotoSlideshow from "./components/PhotoSlideshow";
-import ExpandCard, { ExpandCardGroup } from "./components/ExpandCard";
+import ExpandCard from "./components/ExpandCard";
 import WorkCard from "./components/WorkCard";
 import ExpandAwardCard from "./components/ExpandAwardCard";
 
@@ -12,42 +14,41 @@ const IconLinkedin = () => <svg width="18" height="18" fill="currentColor" viewB
 const IconArrowUpRight = () => <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H7M17 7v10" /></svg>;
 const IconPhone = () => <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z" /></svg>;
 const IconMapPin = () => <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" /></svg>;
-const IconTrophy = () => <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 9H4a2 2 0 01-2-2V5a2 2 0 012-2h2m12 6h2a2 2 0 002-2V5a2 2 0 00-2-2h-2M9 21h6m-3-4v4M6 3h12v8a6 6 0 11-12 0V3z" /></svg>;
 const IconHeart = () => <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" /></svg>;
 
 /* ─── Images ─── */
 const IMG = {
   // Design Works
-  refood: "/works-refood.svg",
-  besafe: "/works-besafe.svg",
-  tenagaku: "/works-tenagaku.svg",
-  edupath: "/works-edupath.svg",
-  meetra: "/works-meetra.svg",
-  beasiswaPadi: "/works-beasiswa-padi.svg",
-  greenmanager: "/works-greenmanager.svg",
-  moneyhoney: "/works-moneyhoney.svg",
-  lively: "/works-lively.svg",
-  beasigma: "/works-beasigma.svg",
-  ristekWS: "/works-ristek-webservice.svg",
-  pmbFasilkom: "/works-pmb-fasilkom.svg",
-  compfest17: "/works-compfest17.svg",
-  fleetManagement: "/works-fleet-management.svg",
-  speakroom: "/works-speakroom.svg",
-  productivate: "/works-productivate.svg",
-  ioc: "/works-ioc.svg",
-  atmaCordis: "/works-atma-cordis.svg",
-  compfest16: "/works-compfest16.svg",
-  infographics: "/works-infographics.svg",
+  refood: "/opt/works-refood.webp",
+  besafe: "/opt/works-besafe.webp",
+  tenagaku: "/opt/works-tenagaku.webp",
+  edupath: "/opt/works-edupath.webp",
+  meetra: "/opt/works-meetra.webp",
+  beasiswaPadi: "/opt/works-beasiswa-padi.webp",
+  greenmanager: "/opt/works-greenmanager.webp",
+  moneyhoney: "/opt/works-moneyhoney.webp",
+  lively: "/opt/works-lively.webp",
+  beasigma: "/opt/works-beasigma.webp",
+  ristekWS: "/opt/works-ristek-webservice.webp",
+  pmbFasilkom: "/opt/works-pmb-fasilkom.webp",
+  compfest17: "/opt/works-compfest17.webp",
+  fleetManagement: "/opt/works-fleet-management.webp",
+  speakroom: "/opt/works-speakroom.webp",
+  productivate: "/opt/works-productivate.webp",
+  ioc: "/opt/works-ioc.webp",
+  atmaCordis: "/opt/works-atma-cordis.webp",
+  compfest16: "/opt/works-compfest16.webp",
+  infographics: "/opt/works-infographics.webp",
   // Experience / Career / Awards (placeholders kept from old portfolio)
-  paragon1: "/works-refood.svg",
-  praisindo1: "/praisindo.png",
-  workspace: "/works-ristek-webservice.svg",
-  projectHalcyon: "/works-compfest17.svg",
-  scholarship: "/works-compfest16.svg",
-  projectTemanRawat: "/works-refood.svg",
-  projectAgrify: "/works-greenmanager.svg",
-  projectBeSafe: "/works-besafe.svg",
-  projectWattWallet: "/works-moneyhoney.svg",
+  paragon1: "/opt/works-refood.webp",
+  praisindo1: "/opt/praisindo.webp",
+  workspace: "/opt/works-ristek-webservice.webp",
+  projectHalcyon: "/opt/works-compfest17.webp",
+  scholarship: "/opt/works-compfest16.webp",
+  projectTemanRawat: "/opt/works-refood.webp",
+  projectAgrify: "/opt/works-greenmanager.webp",
+  projectBeSafe: "/opt/works-besafe.webp",
+  projectWattWallet: "/opt/works-moneyhoney.webp",
 };
 
 /* ═══ Card ═══ */
@@ -70,268 +71,8 @@ function SectionTag({ children, color = "purple" }: { children: React.ReactNode;
   );
 }
 
-/* ═══════════════════════════════════════════════════════════════ */
-export default function Home() {
-  return (
-    <div
-      className="relative min-h-screen bg-background"
-      style={{ fontFamily: "var(--font-figtree)" }}
-    >
-      <Navbar />
-
-      {/* ━━━ HERO ━━━ */}
-      <section
-        id="hero"
-        className="relative flex min-h-screen flex-col overflow-hidden bg-background"
-      >
-        {/* Pastel blurs */}
-        <div className="pointer-events-none absolute -left-32 -top-20 h-[500px] w-[500px] rounded-full bg-blue-light opacity-70 blur-[120px]" />
-        <div className="pointer-events-none absolute -right-40 top-[5%] h-[450px] w-[450px] rounded-full bg-green-light opacity-60 blur-[120px]" />
-        <div className="pointer-events-none absolute left-[20%] bottom-[-10%] h-[400px] w-[400px] rounded-full bg-pink-light opacity-60 blur-[120px]" />
-        <div className="pointer-events-none absolute right-[10%] bottom-[0%] h-[350px] w-[350px] rounded-full bg-yellow-light opacity-55 blur-[100px]" />
-        <div className="pointer-events-none absolute left-[45%] top-[10%] h-[300px] w-[300px] rounded-full bg-purple-light opacity-55 blur-[100px]" />
-
-        <div className="relative z-10 mx-auto flex flex-1 max-w-5xl flex-col items-center justify-start px-10 pt-32 pb-4">
-          <div className="chip-glow relative mb-10 inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-bold text-white">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-soft opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-soft" />
-            </span>
-            Open for Internship &amp; Opportunities
-          </div>
-          <h1
-            className="text-blue text-center leading-[1.05] mb-6"
-            style={{
-              fontFamily: "var(--font-biscuitos)",
-              fontSize: "clamp(72px, 12vw, 90px)",
-            }}
-          >
-            Aileen Josephine Halim
-          </h1>
-
-          <p className="max-w-[700px] mb-10 px-4 text-center text-[15px] md:text-[17px] leading-relaxed text-text-secondary">
-            A{" "}
-            <span className="font-semibold text-foreground">
-              UI/UX designer
-            </span>{" "}
-            and{" "}
-            <span className="font-semibold text-foreground">
-              Information Systems student at Universitas Indonesia
-            </span>
-            , passionate about crafting intuitive digital products that solve
-            real-world problems.
-          </p>
-
-          <div className="flex flex-wrap gap-7 items-center justify-center">
-            <a
-              href="https://drive.google.com/file/d/1PLbH62u2pYge5vUQxi_zfxW_NfLU8gWQ/view"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary flex items-center gap-2 text-base"
-              style={{
-                background: "#D7E5FF",
-                color: "#2D2448",
-                borderColor: "#A5B8E0",
-              }}
-            >
-              My Resume
-            </a>
-            <a
-              href="#contact"
-              className="btn-outline flex items-center gap-2 text-base"
-            >
-              Contact Me
-            </a>
-          </div>
-        </div>
-
-        {/* Photo strip */}
-        <div className="relative z-10 mt-auto w-full overflow-hidden pb-3 pt-2">
-          <div className="hero-photo-strip flex w-max gap-5">
-            {[...Array(2)].map((_, setIdx) => (
-              <div key={setIdx} className="flex gap-5">
-                {[
-                  "/ui-1.png",
-                  "/paragon-1.png",
-                  "/ristek-1.png",
-                  "/ui-3.png",
-                  "/paragon-2.png",
-                  "/ui-5.png",
-                  "/ristek-3.png",
-                  "/ui-7.png",
-                  "/paragon-3.png",
-                  "/ui-9.png",
-                ].map((src, i) => (
-                  <div
-                    key={i}
-                    className="h-[250px] w-[370px] flex-shrink-0 overflow-hidden rounded-2xl border-2 border-blue-light"
-                    style={{ boxShadow: "5px 5px 0 var(--blue-light)" }}
-                  >
-                    <img
-                      src={src}
-                      alt={`Journey photo ${i + 1}`}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ━━━ ABOUT ━━━ */}
-      <section
-        id="about"
-        className="relative mx-auto max-w-5xl px-10 pt-50 pb-28"
-      >
-        <h2
-          className="mb-4 max-w-2xl text-4xl font-bold leading-tight text-foreground md:text-5xl"
-          style={{ fontFamily: "var(--font-figtree)" }}
-        >
-          Designing with empathy,{" "}
-          <span className="text-purple">building with purpose</span>.
-        </h2>
-        <p className="mb-12 max-w-3xl text-text-secondary text-lg whitespace-nowrap">
-          A UI/UX designer who believes great products start with understanding
-          people.
-        </p>
-
-        <div className="grid gap-6 md:grid-cols-12 md:grid-rows-[auto_auto_auto]">
-          {/* Main about text */}
-          <div className="md:col-span-7 md:row-span-2">
-            <Card color="purple" className="h-full">
-              <div className="p-8 md:p-10">
-                <p className="mb-4 text-base leading-[1.9] text-text-secondary">
-                  With a strong passion for{" "}
-                  <strong className="text-purple-dark">
-                    digital product design
-                  </strong>
-                  , I’ve worked on various mobile and web projects, creating{" "}
-                  <strong className="text-purple-dark">
-                    user-centered solutions
-                  </strong>{" "}
-                  that are both engaging and functional. My process is rooted in{" "}
-                  <strong className="text-purple-dark">
-                    empathy, research, and iteration
-                  </strong>{" "}
-                  to turn complex problems into seamless experiences. As a
-                  third-year Information Systems student, I continuously grow by
-                  applying my knowledge to{" "}
-                  <strong className="text-purple-dark">
-                    real-world design challenges
-                  </strong>
-                  .
-                </p>
-              </div>
-            </Card>
-          </div>
-
-          {/* Photo */}
-          <div className="md:col-span-5 md:row-span-2">
-            <Card color="pink" className="h-full">
-              <div className="relative h-full" style={{ minHeight: "320px" }}>
-                <Image
-                  src="/foto-1.png"
-                  alt="Aileen Josephine Halim"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            </Card>
-          </div>
-
-          {/* Stats */}
-          <Card color="green" className="md:col-span-4">
-            <div className="p-5 text-center">
-              <div
-                className="text-3xl font-bold text-green"
-                style={{ fontFamily: "var(--font-figtree)" }}
-              >
-                10+
-              </div>
-              <div className="mt-1 text-sm font-medium text-text-muted">
-                Website Designs
-              </div>
-            </div>
-          </Card>
-          <Card color="yellow" className="md:col-span-4">
-            <div className="p-5 text-center">
-              <div
-                className="text-3xl font-bold text-yellow-dark"
-                style={{ fontFamily: "var(--font-figtree)" }}
-              >
-                15+
-              </div>
-              <div className="mt-1 text-sm font-medium text-text-muted">
-                Mobile App Designs
-              </div>
-            </div>
-          </Card>
-          <Card color="blue" className="md:col-span-4">
-            <div className="p-5 text-center">
-              <div
-                className="text-3xl font-bold text-blue"
-                style={{ fontFamily: "var(--font-figtree)" }}
-              >
-                2+
-              </div>
-              <div className="mt-1 text-sm font-medium text-text-muted">
-                Years of Experience
-              </div>
-            </div>
-          </Card>
-        </div>
-      </section>
-
-      {/* ━━━ WORKS ━━━ */}
-      <section id="projects" className="relative overflow-hidden py-28">
-        <div className="relative z-10 mx-auto max-w-5xl px-10">
-          <h2
-            className="mb-4 text-4xl font-bold text-foreground md:text-5xl"
-            style={{ fontFamily: "var(--font-figtree)" }}
-          >
-            Design <span className="text-blue">works</span>.
-          </h2>
-          <p className="mb-12 max-w-lg text-text-secondary text-lg">
-            End-to-end product thinking and visual execution.
-          </p>
-
-          <Tabs
-            tabs={[
-              "Case Studies",
-              "Projects",
-              "Website",
-              "Mobile App",
-              "Graphic Design",
-            ]}
-            color="blue"
-            extraAction={
-              <a
-                href="https://drive.google.com/file/d/1u2DaQrLNqHahChN8bGh4IOtGJaWK4roL/view"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="portfolio-btn rounded-full border-2 border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-foreground transition-all duration-200"
-                style={{
-                  boxShadow: "3px 3px 0 #d1d5db",
-                  fontFamily: "var(--font-figtree)",
-                }}
-              >
-                <span className="inline-flex items-center gap-2">
-                  View Detailed Portfolio{" "}
-                  <img
-                    src="/ArrowSquareOut.svg"
-                    alt=""
-                    className="h-[18px] w-[18px] -translate-y-[1px]"
-                  />
-                </span>
-              </a>
-            }
-          >
-            {/* Case Studies */}
-            <div className="space-y-6">
-              <div className="grid gap-6 md:grid-cols-3">
-                {[
+/* ─── Data ─── */
+const caseStudies = [
                   {
                     title: "ReFood",
                     desc: "ReFood is a mobile app that significantly reduces food waste in Indonesia by efficiently redistributing surplus food to those in need through a tech-driven, socially impactful, and user-centered solution, designed for UXVidia (UI/UX Competition at Arkavidia 9.0 ITB).",
@@ -386,16 +127,9 @@ export default function Home() {
                     img: IMG.beasiswaPadi,
                     link: "https://drive.google.com/file/d/1Q9lGv-DR2uWcdH40DkxI88u_yRfbuyx_/view?usp=sharing",
                   },
-                ].map((p) => (
-                  <WorkCard key={p.title} {...p} />
-                ))}
-              </div>
-            </div>
+                ];
 
-            {/* Projects */}
-            <div className="space-y-6">
-              <div className="grid gap-6 md:grid-cols-2">
-                {[
+const projects = [
                   {
                     title: "GreenManager",
                     desc: "GreenManager is a mobile app designed for the UI/UX Competition at UI DigiTalk 2024, utilizing AI and IoT to address greenhouse challenges through real-time monitoring, AI-driven automation for optimal growth, reduced resource use, predictive insights, and streamlined operations.",
@@ -476,16 +210,9 @@ export default function Home() {
                     color: "yellow",
                     img: IMG.productivate,
                   },
-                ].map((p) => (
-                  <WorkCard key={p.title} {...p} />
-                ))}
-              </div>
-            </div>
+                ];
 
-            {/* Website */}
-            <div className="space-y-6">
-              <div className="grid gap-6 md:grid-cols-2">
-                {[
+const websites = [
                   {
                     title: "RISTEK Web Services",
                     desc: "RISTEK Web Services is a service proudly provided by RISTEK to help boost your digital presence through tailored website and mobile app development, offering customized solutions to enhance visibility, engagement, long-term digital success, and meaningful product experiences.",
@@ -534,16 +261,9 @@ export default function Home() {
                     color: "green",
                     img: IMG.beasiswaPadi,
                   },
-                ].map((p) => (
-                  <WorkCard key={p.title} {...p} />
-                ))}
-              </div>
-            </div>
+                ];
 
-            {/* Mobile App */}
-            <div className="space-y-6">
-              <div className="grid gap-6 md:grid-cols-2">
-                {[
+const mobileApps = [
                   {
                     title: "ReFood",
                     desc: "ReFood is a mobile app that significantly reduces food waste in Indonesia by efficiently redistributing surplus food to those in need through a tech-driven, socially impactful, and user-centered solution, designed for UXVidia (UI/UX Competition at Arkavidia 9.0 ITB).",
@@ -629,16 +349,9 @@ export default function Home() {
                     img: IMG.meetra,
                     link: "https://drive.google.com/file/d/1qlLiyluzV4ikNF10qsMWv6nxnj-dYT4W/view?usp=sharing",
                   },
-                ].map((p) => (
-                  <WorkCard key={p.title} {...p} />
-                ))}
-              </div>
-            </div>
+                ];
 
-            {/* Graphic Design */}
-            <div className="space-y-6">
-              <div className="grid gap-6 md:grid-cols-2">
-                {[
+const graphics = [
                   {
                     title: "IOC",
                     desc: "Indonesia Organizations Chamber (IOC) is part of Magna Partners, a platform that empowers youth-led organizations through leadership programs, partnerships, and stakeholder connections — where I serve as a Creative Associate, designing Instagram feeds, stories, and visual documents.",
@@ -671,55 +384,44 @@ export default function Home() {
                     color: "yellow",
                     img: IMG.infographics,
                   },
-                ].map((p) => (
-                  <WorkCard key={p.title} {...p} />
-                ))}
-              </div>
-            </div>
-          </Tabs>
-        </div>
-      </section>
+                ];
 
-      {/* ━━━ EXPERIENCES ━━━ */}
-      <section id="experience" className="relative overflow-hidden py-28">
-        <div className="relative z-10 mx-auto max-w-5xl px-10">
-          <h2
-            className="mb-4 text-4xl font-bold text-foreground md:text-5xl"
-            style={{ fontFamily: "var(--font-figtree)" }}
-          >
-            My <span className="text-pink">journey</span>.
-          </h2>
-          <p className="mb-12 max-w-lg text-text-secondary text-lg">
-            Where I&apos;ve been, what I&apos;ve learned, and how I&apos;ve grown.
-          </p>
-
-          <Tabs
-            tabs={["Career", "Education", "Organization", "Awards"]}
-            color="pink"
-          >
-            {/* Career — timeline style with connecting line */}
-            <div className="relative space-y-8 pl-12 md:pl-14">
-              <div
-                className="absolute left-[11px] top-4 h-[calc(100%-16px)] w-[3px] rounded-full md:left-[13px]"
-                style={{
-                  background:
-                    "linear-gradient(to bottom, var(--green) 0%, var(--green) 40%, var(--pink) 75%, var(--pink) 100%)",
-                }}
-              />
-              {[
+const careerItems = [
+                {
+                  company: "PT Bank Jago Tbk (DKatalis)",
+                  role: "Product Design Intern",
+                  period: "Apr 2026 — Present",
+                  color: "blue" as CardColor,
+                  badgeColor: "badge-blue",
+                  dotColor: "bg-blue",
+                  img: "/opt/jago-2.webp",
+                  imgFit: undefined as "contain" | undefined,
+                  slideshow: [
+                    "/opt/jago-2.webp",
+                    "/opt/jago-1.webp",
+                    "/opt/jago-3.webp",
+                    "/opt/jago-4.webp",
+                  ],
+                  bullets: [
+                    "Design UI/UX for PX, the internal HR platform used by Bank Jago and DKatalis employees, from user flows to high-fidelity screens and clickable prototypes used for design validation.",
+                    "Design byOD, the organization chart and organizational-change feature, using framework thinking to set research questions and turn workshop findings into structured design decisions.",
+                    "Maintain the PX Design System: standardize components, organize documentation, and refine files so design and engineering work from one consistent source.",
+                    "Design configuration interfaces in the PX Web Portal that control mobile app settings, keeping the experience consistent across web and mobile.",
+                  ],
+                },
                 {
                   company: "PT Paragon Technology",
                   role: "CX Designer Intern",
-                  period: "Aug — Nov 2025",
+                  period: "Aug 2025 — Nov 2025",
                   color: "green" as CardColor,
                   badgeColor: "badge-green",
                   dotColor: "bg-green",
-                  img: "/paragon-1.png",
+                  img: "/opt/paragon-1.webp",
                   imgFit: undefined as "contain" | undefined,
                   slideshow: [
-                    "/paragon-1.png",
-                    "/paragon-2.png",
-                    "/paragon-3.png",
+                    "/opt/paragon-1.webp",
+                    "/opt/paragon-2.webp",
+                    "/opt/paragon-3.webp",
                   ],
                   bullets: [
                     "Supported end-to-end UI/UX design for multiple internal systems (DigiSO, DOTS, SFM), including flows, wireframes, and high-fidelity prototypes, improving usability and process clarity across operational tools.",
@@ -744,199 +446,49 @@ export default function Home() {
                     "Involved in the interface design for Praisindo's Wealth Management System, supporting investment portfolio management, and contributed to designing its centralized design system to streamline design processes and maintain consistency.",
                   ],
                 },
-              ].map((item, idx) => (
-                <div key={item.company} className="relative">
-                  <div
-                    className={`absolute -left-7 h-6 w-6 rounded-full border-[3px] border-white ${
-                      item.dotColor
-                    } md:-left-13.5 ${idx === 0 ? "top-3" : "top-4"}`}
-                    style={{ boxShadow: "0 0 0 2px var(--purple-light)" }}
-                  />
-                  <Card color={item.color}>
-                    <div className="flex">
-                      <div
-                        className="relative shrink-0 overflow-hidden self-stretch"
-                        style={{ aspectRatio: "1/1", minWidth: "260px" }}
-                      >
-                        {item.slideshow ? (
-                          <PhotoSlideshow
-                            photos={item.slideshow}
-                            interval={3000}
-                            alt={item.company}
-                            minHeight="100%"
-                          />
-                        ) : (
-                          <Image
-                            src={item.img}
-                            alt={item.company}
-                            fill
-                            className={
-                              item.imgFit === "contain"
-                                ? "object-contain"
-                                : "object-cover"
-                            }
-                          />
-                        )}
-                      </div>
-                      <div className="p-5">
-                        <span className={`badge ${item.badgeColor}`}>
-                          {item.period}
-                        </span>
-                        <h3
-                          className="mt-2 text-lg font-bold text-foreground"
-                          style={{ fontFamily: "var(--font-figtree)" }}
-                        >
-                          {item.company}
-                        </h3>
-                        <p
-                          className={`mt-0.5 text-sm font-semibold text-${item.color}`}
-                        >
-                          {item.role}
-                        </p>
-                        <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-text-secondary">
-                          {item.bullets.map((b, i) => (
-                            <li key={i} className="flex gap-2">
-                              <span
-                                className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${item.dotColor}`}
-                              />
-                              {b}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </Card>
-                </div>
-              ))}
-            </div>
+              ];
 
-            {/* Education */}
-            <Card color="blue">
-              <div className="grid md:grid-cols-[1fr_280px]">
-                <div className="p-8 md:p-10">
-                  <div className="flex items-center gap-4">
-                    <div
-                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white border-2 border-blue-light overflow-hidden"
-                      style={{ boxShadow: "3px 3px 0 var(--blue-light)" }}
-                    >
-                      <Image
-                        src="/logo-ui.png"
-                        alt="Universitas Indonesia"
-                        width={36}
-                        height={36}
-                        className="object-contain"
-                      />
-                    </div>
-                    <div>
-                      <h3
-                        className="text-2xl font-bold text-foreground"
-                        style={{ fontFamily: "var(--font-figtree)" }}
-                      >
-                        Universitas Indonesia
-                      </h3>
-                      <span className="badge badge-blue mt-1">2023 — 2027</span>
-                    </div>
-                  </div>
-                  <p className="mt-4 text-lg font-semibold text-blue">
-                    Bachelor of Information Systems
-                  </p>
-                  <p className="mt-1 text-sm text-text-muted">
-                    cGPA:{" "}
-                    <strong className="text-foreground">3.91 / 4.00</strong>
-                  </p>
-                  <p className="mt-4 text-sm leading-relaxed text-text-secondary">
-                    Served as a Teaching Assistant for Human Computer
-                    Interaction (HCI), Calculus 1, and Discrete Mathematics 2
-                    courses.
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {[
-                      "HCI",
-                      "Platform-Based Programming",
-                      "Project Management",
-                      "Business and Technical Communication",
-                      "Business Management",
-                      "Principles of Information Systems",
-                    ].map((c) => (
-                      <span
-                        key={c}
-                        className="rounded-full bg-blue-soft px-3 py-1 text-[11px] font-bold text-blue-dark border border-blue-light"
-                        style={{ boxShadow: "1px 1px 0 var(--blue-light)" }}
-                      >
-                        {c}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div className="relative hidden min-h-[280px] overflow-hidden md:block">
-                  <PhotoSlideshow
-                    photos={[
-                      "/ui-1.png",
-                      "/ui-2.png",
-                      "/ui-3.png",
-                      "/ui-4.png",
-                      "/ui-5.png",
-                      "/ui-6.png",
-                      "/ui-7.png",
-                      "/ui-8.png",
-                      "/ui-9.png",
-                    ]}
-                    interval={3000}
-                    alt="Universitas Indonesia"
-                    minHeight="280px"
-                  />
-                </div>
-              </div>
-            </Card>
-
-            {/* Organization — 2 big featured + 6 in 2x3 grid */}
-            <div className="space-y-6">
-              <div className="grid gap-6 md:grid-cols-2">
-                {[
+const orgFeatured = [
                   {
                     title: "RISTEK Fasilkom UI",
                     role: "Director of Digital Product Design",
-                    period: "Feb — Dec 2025",
+                    period: "Feb 2025 — Dec 2025",
                     desc: [
                       "Structured digital product design programs to align with SIG's strategic direction and innovation goals.",
                       "Managed coordination between internal SIGs and external partners to ensure seamless execution and impactful collaboration.",
                     ],
                     color: "green",
                     badgeColor: "badge-green",
-                    img: "/ristek-1.png",
+                    img: "/opt/ristek-1.webp",
                     slideshow: [
-                      "/ristek-1.png",
-                      "/ristek-2.png",
-                      "/ristek-3.png",
-                      "/ristek-4.png",
-                      "/ristek-5.png",
-                      "/ristek-6.png",
+                      "/opt/ristek-1.webp",
+                      "/opt/ristek-2.webp",
+                      "/opt/ristek-3.webp",
+                      "/opt/ristek-4.webp",
+                      "/opt/ristek-5.webp",
+                      "/opt/ristek-6.webp",
                     ],
                   },
                   {
                     title: "COMPFEST 17",
                     role: "PIC of UI/UX",
-                    period: "Jan — Nov 2025",
+                    period: "Jan 2025 — Nov 2025",
                     desc: [
                       "Spearheaded web user activity research and crafted key COMPFEST 17 platform prototypes, resulting in a significantly improved user experience.",
                       "Developed the Halcyon Design System and led a team of 9 designers, aligning closely with engineers to ensure consistent, scalable, and user-focused digital product delivery.",
                     ],
                     color: "purple",
                     badgeColor: "badge-purple",
-                    img: "/compfest17-1.svg",
+                    img: "/opt/compfest17-1.webp",
                     slideshow: [
-                      "/compfest17-1.svg",
-                      "/compfest17-2.svg",
-                      "/compfest17-3.svg",
+                      "/opt/compfest17-1.webp",
+                      "/opt/compfest17-2.webp",
+                      "/opt/compfest17-3.webp",
                     ],
                   },
-                ].map((item) => (
-                  <ExpandCard key={item.title} {...item} />
-                ))}
-              </div>
-              <ExpandCardGroup>
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {[
+                ];
+
+const orgCompact = [
                     {
                       title: "IOC",
                       role: "Creative Associate",
@@ -947,7 +499,7 @@ export default function Home() {
                       ],
                       color: "green",
                       badgeColor: "badge-green",
-                      img: "/works-ioc.svg",
+                      img: "/opt/works-ioc.webp",
                       compact: true,
                     },
                     {
@@ -960,7 +512,7 @@ export default function Home() {
                       ],
                       color: "blue",
                       badgeColor: "badge-blue",
-                      img: "/bem-1.svg",
+                      img: "/opt/bem-1.webp",
                       compact: true,
                     },
                     {
@@ -973,20 +525,20 @@ export default function Home() {
                       ],
                       color: "green",
                       badgeColor: "badge-green",
-                      img: "/ristek2-1.svg",
+                      img: "/opt/ristek2-1.webp",
                       compact: true,
                     },
                     {
                       title: "Open House Fasilkom UI",
                       role: "Manager of Creative Development",
-                      period: "May — Dec 2024",
+                      period: "May 2024 — Dec 2024",
                       desc: [
                         "Monitored and ensured the smooth operation of the Creative Development Department, including UI/UX, Visual Design, IT Development, and Documentation and Cinematography.",
                         "Made key decisions on requests, coordinated with all running divisions, and ensured the quality of all products met our standards.",
                       ],
                       color: "yellow",
                       badgeColor: "badge-yellow",
-                      img: "/openhouse-1.svg",
+                      img: "/opt/openhouse-1.webp",
                       compact: true,
                     },
                     {
@@ -999,66 +551,25 @@ export default function Home() {
                       ],
                       color: "pink",
                       badgeColor: "badge-pink",
-                      img: "/compfest16-1.svg",
+                      img: "/opt/compfest16-1.webp",
                       compact: true,
                     },
                     {
                       title: "BETIS Fasilkom UI",
                       role: "UI/UX Designer",
-                      period: "Jan — Mar 2024",
+                      period: "Jan 2024 — Mar 2024",
                       desc: [
                         "Created user-centric interface designs focused on usability, accessibility, and visual clarity.",
                         "Ensured a seamless and intuitive digital experience for BETIS participants through thoughtful interaction design.",
                       ],
                       color: "purple",
                       badgeColor: "badge-purple",
-                      img: "/betis-1.svg",
+                      img: "/opt/betis-1.webp",
                       compact: true,
                     },
-                  ].map((item) => (
-                    <ExpandCard key={item.title} {...item} />
-                  ))}
-                </div>
-              </ExpandCardGroup>
-            </div>
+                  ];
 
-            {/* Awards */}
-            <div className="space-y-6">
-              {/* Scholarship — wide horizontal */}
-              <Card color="pink">
-                <div className="grid md:grid-cols-2">
-                  <div className="relative min-h-[240px] overflow-hidden">
-                    <Image
-                      src="/bakti-bca.png"
-                      alt="Bakti BCA Scholarship"
-                      fill
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent to-white/20" />
-                  </div>
-                  <div className="flex flex-col justify-center p-8 md:p-10">
-                    <span className="badge badge-pink w-fit">
-                      Bakti BCA 2025
-                    </span>
-                    <h3
-                      className="mt-4 text-2xl font-bold text-foreground"
-                      style={{ fontFamily: "var(--font-figtree)" }}
-                    >
-                      Bakti BCA Scholarship Awardee
-                    </h3>
-                    <p className="mt-3 leading-relaxed text-text-secondary">
-                      Awarded a merit-based scholarship for academic excellence,
-                      leadership potential, and active contribution to student
-                      communities after a rigorous selection process involving
-                      interviews and document screening.
-                    </p>
-                  </div>
-                </div>
-              </Card>
-
-              {/* Row 2 — top 3 wins */}
-              <div className="grid gap-6 md:grid-cols-3">
-                {[
+const awardsTop = [
                   {
                     place: "1st",
                     comp: "UI/UX Design INFEST XI 2025",
@@ -1066,7 +577,7 @@ export default function Home() {
                     project: "TemanRawat",
                     color: "green",
                     desc: "Designed TemanRawat, a digital support ecosystem for caregivers, integrating community forums, expert consultation, AI-assisted journaling—empowering caregivers to reduce stress and navigate daily care challenges with confidence and psychological safety.",
-                    img: "/award-infest.jpeg",
+                    img: "/opt/award-infest.webp",
                   },
                   {
                     place: "1st",
@@ -1077,8 +588,8 @@ export default function Home() {
                     desc: "Designed Agrify, an AI and IoT powered mobile app tackling 50% post-harvest loss by enabling real-time produce grading, waste-to-value integration, and data-driven farming—earning national recognition for its impact on sustainable agriculture.",
                     img: IMG.projectAgrify,
                     slideshow: [
-                      "/award-techfest-1.jpeg",
-                      "/award-techfest-2.jpeg",
+                      "/opt/award-techfest-1.webp",
+                      "/opt/award-techfest-2.webp",
                     ],
                   },
                   {
@@ -1088,16 +599,11 @@ export default function Home() {
                     project: "BeSafe",
                     color: "yellow",
                     desc: "Designed BeSafe, a community-based mobile app for real-time public safety through panic buttons, witness reporting, and data-driven security maps—winning 1st place nationally.",
-                    img: "/award-silogy.jpeg",
+                    img: "/opt/award-silogy.webp",
                   },
-                ].map((a) => (
-                  <ExpandAwardCard key={a.comp} {...a} />
-                ))}
-              </div>
+                ];
 
-              {/* Row 3 — remaining 3 */}
-              <div className="grid gap-6 md:grid-cols-3">
-                {[
+const awardsRest = [
                   {
                     place: "2nd",
                     comp: "UI/UX Design Portal 7 International Competition 2025",
@@ -1105,10 +611,10 @@ export default function Home() {
                     project: "WattWallet",
                     color: "blue",
                     desc: "Designed WattWallet, a mobile app that helps households cut electricity waste through real-time IoT monitoring, AI-based bill prediction, and reward-driven behavioral nudges—enabling users to lower costs while supporting sustainable energy use.",
-                    img: "/award-portal7-1.jpeg",
+                    img: "/opt/award-portal7-1.webp",
                     slideshow: [
-                      "/award-portal7-1.jpeg",
-                      "/award-portal7-2.jpeg",
+                      "/opt/award-portal7-1.webp",
+                      "/opt/award-portal7-2.webp",
                     ],
                   },
                   {
@@ -1118,10 +624,10 @@ export default function Home() {
                     project: "BinaGuru",
                     color: "green",
                     desc: "Led the user interface design for BinaGuru, an AI-powered platform developed during a hackathon to support teachers in remote regions through low-connectivity, automated training, and collaborative learning—helping the team secure 1st Runner Up nationally.",
-                    img: "/award-hackathon-1.png",
+                    img: "/opt/award-hackathon-1.webp",
                     slideshow: [
-                      "/award-hackathon-1.png",
-                      "/award-hackathon-2.jpeg",
+                      "/opt/award-hackathon-1.webp",
+                      "/opt/award-hackathon-2.webp",
                     ],
                   },
                   {
@@ -1132,106 +638,425 @@ export default function Home() {
                     color: "purple",
                     desc: "Designed Productivate, a task management app with calendar integration and productivity tracking that enhances daily planning and time efficiency—earning 2nd place nationally.",
                     img: IMG.productivate,
-                    slideshow: ["/award-gdsc-ui.jpeg"],
+                    slideshow: ["/opt/award-gdsc-ui.webp"],
                   },
-                ].map((a) => (
-                  <ExpandAwardCard key={a.comp} {...a} />
-                ))}
-              </div>
-            </div>
+                ];
+
+type WorkItem = React.ComponentProps<typeof WorkCard>;
+const featured = ["TenagaKu", "BeSafe", "ReFood", "Beasigma", "Fleet Management System", "IOC"].map(
+  (t) => [...caseStudies, ...projects, ...graphics].find((p) => p.title === t)!
+);
+
+/* Newest first (by end date, then start date). */
+const orgOrder = [
+  "Feb 2025 — Dec 2025",
+  "Jan 2025 — Nov 2025",
+  "Sep 2024 — Feb 2025",
+  "Jun 2024 — Feb 2025",
+  "Mar 2024 — Jan 2025",
+  "May 2024 — Dec 2024",
+  "Dec 2023 — Dec 2024",
+  "Jan 2024 — Mar 2024",
+];
+const orgSorted = orgOrder.map(
+  (p) => [...orgFeatured, ...orgCompact].find((o) => o.period === p)!
+);
+
+/* Newest first. The Bakti BCA scholarship card is rendered after index 3. */
+const awardOrder = ["TemanRawat", "WattWallet", "Agrify", "BinaGuru", "BeSafe", "Productivate"];
+const awardsSorted = awardOrder.map(
+  (p) => [...awardsTop, ...awardsRest].find((a) => a.project === p)!
+);
+
+function WorkGrid({ items }: { items: WorkItem[] }) {
+  return (
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {items.map((p) => (
+        <WorkCard key={p.title} {...p} />
+      ))}
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+export default function Home() {
+  return (
+    <div
+      className="relative min-h-screen bg-background"
+      style={{ fontFamily: "var(--font-jakarta)" }}
+    >
+      <Navbar />
+
+      {/* ━━━ HERO ━━━ */}
+      <section id="hero" className="relative overflow-hidden px-6 pt-24 pb-10">
+        <div className="mx-auto max-w-5xl">
+          <div className="mx-auto mb-5 flex w-fit items-center gap-2 rounded border border-line bg-white px-3 py-1.5 text-xs font-semibold text-text-secondary">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-blue" />
+            </span>
+            Open for Internship &amp; Opportunities
+          </div>
+          <h1
+            className="mx-auto mb-4 max-w-3xl text-center font-extrabold leading-[1.08] text-foreground"
+            style={{ fontSize: "clamp(34px, 6vw, 64px)", letterSpacing: "-0.03em" }}
+          >
+            Aileen Josephine Halim
+          </h1>
+          <p className="mx-auto mb-10 max-w-[540px] text-center text-sm leading-relaxed text-text-secondary md:text-[15px]">
+            A{" "}
+            <span className="font-semibold text-foreground">UI/UX designer</span>{" "}
+            and{" "}
+            <span className="font-semibold text-foreground">
+              Information Systems student at Universitas Indonesia
+            </span>
+            , passionate about crafting intuitive digital products that solve
+            real-world problems.
+          </p>
+
+          {/* Photo composition */}
+          <div className="relative">
+            <HeroPhotos />
+          </div>
+
+          {/* CTA row */}
+          <div className="relative mt-12 flex flex-wrap items-center justify-center gap-2">
+            <a
+              href="https://drive.google.com/file/d/1PLbH62u2pYge5vUQxi_zfxW_NfLU8gWQ/view"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary flex items-center gap-2 text-sm"
+            >
+              My Resume <IconArrowUpRight />
+            </a>
+            <a href="#contact" className="btn-outline flex items-center gap-2 text-sm">
+              Contact Me
+            </a>
+            <a
+              href="#projects"
+              aria-label="Scroll down"
+              className="absolute right-0 hidden h-9 w-9 items-center justify-center rounded border border-[var(--line-strong)] text-foreground transition-colors hover:border-blue hover:bg-blue-soft md:flex"
+            >
+              <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 5v14M5 12l7 7 7-7" /></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ━━━ WORKS ━━━ */}
+      <section id="projects" className="relative px-6 py-12">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="mb-2 text-2xl font-extrabold text-foreground md:text-3xl">
+            Design works.
+          </h2>
+          <p className="mb-6 text-sm text-text-secondary md:text-base">
+            End-to-end product thinking and visual execution.
+          </p>
+
+          <Tabs
+            tabs={[
+              "Featured",
+              "Case Studies",
+              "Projects",
+              "Website",
+              "Mobile App",
+              "Graphic Design",
+            ]}
+            extraAction={
+              <a
+                href="https://drive.google.com/file/d/1u2DaQrLNqHahChN8bGh4IOtGJaWK4roL/view"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline !px-4 !py-2 text-[13px]"
+              >
+                <span className="inline-flex items-center gap-2">
+                  View Detailed Portfolio{" "}
+                  <img
+                    src="/ArrowSquareOut.svg"
+                    alt=""
+                    className="h-4 w-4 -translate-y-px"
+                  />
+                </span>
+              </a>
+            }
+          >
+            <WorkGrid items={featured} />
+            <WorkGrid items={caseStudies} />
+            <WorkGrid items={projects} />
+            <WorkGrid items={websites} />
+            <WorkGrid items={mobileApps} />
+            <WorkGrid items={graphics} />
           </Tabs>
+        </div>
+      </section>
+
+      {/* ━━━ EXPERIENCES ━━━ */}
+      <section id="experience" className="relative px-6 py-12">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="mb-2 text-2xl font-extrabold text-foreground md:text-3xl">
+            My journey.
+          </h2>
+          <p className="mb-2 text-sm text-text-secondary md:text-base">
+            Where I&apos;ve been, what I&apos;ve learned, and how I&apos;ve grown.
+          </p>
+
+          <div className="mt-6">
+            <Tabs tabs={["Career", "Education", "Organization", "Awards"]}>
+            {/* Career */}
+            <div className="space-y-4">
+              {careerItems.map((item) => (
+                <Card key={item.company} color="blue">
+                  <div className="grid md:grid-cols-[240px_1fr]">
+                    <div className="relative min-h-[180px] self-stretch overflow-hidden bg-blue-soft">
+                      {item.slideshow ? (
+                        <PhotoSlideshow
+                          photos={item.slideshow}
+                          interval={3000}
+                          alt={item.company}
+                          minHeight="100%"
+                        />
+                      ) : (
+                        <Image
+                          src={item.img}
+                          alt={item.company}
+                          fill
+                          className={
+                            item.imgFit === "contain"
+                              ? "object-contain"
+                              : "object-cover"
+                          }
+                        />
+                      )}
+                    </div>
+                    <div className="p-5">
+                      <span className="badge badge-blue">{item.period}</span>
+                      <h3 className="mt-2 text-base font-bold text-foreground">
+                        {item.company}
+                      </h3>
+                      <p className="mt-0.5 text-[13px] font-semibold text-text-secondary">
+                        {item.role}
+                      </p>
+                      <ul className="mt-2 space-y-1.5 text-[13px] leading-relaxed text-text-secondary">
+                        {item.bullets.map((b, i) => (
+                          <li key={i} className="flex gap-2">
+                            <span
+                              className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-blue"
+                            />
+                            {b}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+
+            {/* Education */}
+            <Card color="blue">
+              <div className="grid md:grid-cols-[240px_1fr]">
+                <div className="relative min-h-[200px] self-stretch overflow-hidden bg-blue-soft">
+                  <PhotoSlideshow
+                    photos={[
+                      "/opt/ui-1.webp",
+                      "/opt/ui-2.webp",
+                      "/opt/ui-3.webp",
+                      "/opt/ui-4.webp",
+                      "/opt/ui-5.webp",
+                      "/opt/ui-6.webp",
+                      "/opt/ui-7.webp",
+                      "/opt/ui-8.webp",
+                      "/opt/ui-9.webp",
+                    ]}
+                    interval={3000}
+                    alt="Universitas Indonesia"
+                    minHeight="100%"
+                  />
+                </div>
+                <div className="p-5">
+                  <span className="badge badge-blue">2023 — 2027</span>
+                  <div className="mt-2 flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded border border-line bg-white">
+                      <Image
+                        src="/logo-ui.png"
+                        alt="Universitas Indonesia"
+                        width={28}
+                        height={28}
+                        className="object-contain"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold text-foreground">
+                        Universitas Indonesia
+                      </h3>
+                      <p className="text-[13px] font-semibold text-text-secondary">
+                        Bachelor of Information Systems
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 flex items-center gap-2 text-[13px] text-text-muted">
+                    cGPA:
+                    <strong className="rounded bg-sun-soft px-2 py-0.5 text-sun-dark">
+                      3.91 / 4.00
+                    </strong>
+                  </div>
+
+                  <ul className="mt-3 text-[13px] leading-relaxed text-text-secondary">
+                    <li className="flex gap-2">
+                      <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-blue" />
+                      Served as a Teaching Assistant for Human Computer
+                      Interaction (HCI), Calculus 1, Discrete Mathematics 2, and
+                      Human Resource Information System courses.
+                    </li>
+                  </ul>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-4">
+                    {[
+                      "HCI",
+                      "Platform-Based Programming",
+                      "Project Management",
+                      "Business and Technical Communication",
+                      "Business Management",
+                      "Principles of Information Systems",
+                    ].map((c) => (
+                      <span
+                        key={c}
+                        className="rounded border border-line px-2 py-1 text-[11px] font-medium text-text-secondary"
+                      >
+                        {c}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Organization */}
+            <div className="space-y-4">
+              {orgSorted.map((item) => (
+                <ExpandCard key={item.period} {...item} />
+              ))}
+            </div>
+
+            {/* Awards */}
+            <div className="space-y-4">
+              {awardsSorted.map((a, i) => (
+                <Fragment key={a.comp}>
+                  <ExpandAwardCard {...a} />
+                  {i === 3 && (
+                    <Card color="pink">
+                      <div className="grid md:grid-cols-[240px_1fr]">
+                        <div className="relative min-h-[170px] self-stretch overflow-hidden bg-blue-soft">
+                          <Image
+                            src="/opt/bakti-bca.webp"
+                            alt="Bakti BCA Scholarship"
+                            fill
+                            sizes="240px"
+                            className="object-cover"
+                          />
+                        </div>
+                        <div className="p-5">
+                          <span className="badge badge-pink">Bakti BCA 2025</span>
+                          <h3 className="mt-2 text-lg font-bold text-foreground">
+                            Bakti BCA Scholarship Awardee
+                          </h3>
+                          <p className="mt-2 text-[13px] leading-relaxed text-text-secondary">
+                            Awarded a merit-based scholarship for academic
+                            excellence, leadership potential, and active
+                            contribution to student communities after a rigorous
+                            selection process involving interviews and document
+                            screening.
+                          </p>
+                        </div>
+                      </div>
+                    </Card>
+                  )}
+                </Fragment>
+              ))}
+            </div>
+            </Tabs>
+          </div>
         </div>
       </section>
 
       {/* ━━━ CONTACT ━━━ */}
       <section
         id="contact"
-        className="relative mx-auto max-w-5xl px-10 pt-28 pb-55"
+        className="relative mx-auto max-w-[67rem] px-6 pt-12 pb-16"
       >
-        <div
-          className="bg-white border-2 border-green-light overflow-hidden transition-all duration-300"
-          style={{
-            borderRadius: "36px",
-            boxShadow: "8px 8px 0 var(--green-light)",
-          }}
-        >
-          <div className="relative overflow-hidden p-10 text-center md:p-20">
-            {/* Pastel blurs */}
-            <div className="pointer-events-none absolute -left-20 -top-20 h-[300px] w-[300px] rounded-full bg-blue-light opacity-60 blur-[100px]" />
-            <div className="pointer-events-none absolute -right-20 top-[10%] h-[250px] w-[250px] rounded-full bg-pink-light opacity-55 blur-[100px]" />
-            <div className="pointer-events-none absolute left-[30%] -bottom-20 h-[280px] w-[280px] rounded-full bg-green-light opacity-50 blur-[100px]" />
-            <div className="pointer-events-none absolute right-[20%] top-[5%] h-[200px] w-[200px] rounded-full bg-purple-light opacity-50 blur-[90px]" />
-            <div className="pointer-events-none absolute left-[50%] bottom-[10%] h-[250px] w-[250px] rounded-full bg-yellow-light opacity-50 blur-[100px]" />
-            <div className="relative z-10">
-              <h2
-                className="mb-4 text-4xl font-bold tracking-tight text-foreground md:text-6xl"
-                style={{ fontFamily: "var(--font-figtree)" }}
-              >
-                Let&apos;s create something{" "}
-                <span className="text-blue">amazing</span> together.
-              </h2>
-              <p className="mx-auto mb-10 max-w-md text-lg text-text-secondary">
-                Always open to new opportunities, collaborations, and design
-                conversations.
-              </p>
-              <div className="mx-auto flex gap-6 max-w-4xl [&>a]:w-1/2">
-                <a
-                  href="mailto:aileenjeha@gmail.com"
-                  className="flex items-center gap-4 text-left px-6 py-6 w-full bg-white rounded-2xl border-2 border-blue-light transition-all duration-200 hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[8px_8px_0_var(--blue-light)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[2px_2px_0_var(--blue-light)]"
-                  style={{ boxShadow: "5px 5px 0 var(--blue-light)" }}
-                >
-                  <div
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-soft border-2 border-blue-light"
-                    style={{ boxShadow: "2px 2px 0 var(--blue-light)" }}
-                  >
-                    <IconMail />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-text-muted">
-                      Email
-                    </p>
-                    <p className="text-sm font-semibold text-foreground">
-                      aileenjeha@gmail.com
-                    </p>
-                  </div>
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/aileen-josephine-halim/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-4 text-left px-6 py-6 w-full bg-white rounded-2xl border-2 border-purple-light transition-all duration-200 hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[8px_8px_0_var(--purple-light)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[2px_2px_0_var(--purple-light)]"
-                  style={{ boxShadow: "5px 5px 0 var(--purple-light)" }}
-                >
-                  <div
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-soft border-2 border-purple-light"
-                    style={{ boxShadow: "2px 2px 0 var(--purple-light)" }}
-                  >
-                    <IconLinkedin />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-text-muted">
-                      LinkedIn
-                    </p>
-                    <p className="text-sm font-semibold text-foreground">
-                      linkedin.com/in/aileen-josephine-halim/
-                    </p>
-                  </div>
-                </a>
+        <div className="card card-blue">
+          <div className="grid grid-cols-1 md:grid-cols-[1.15fr_1fr]">
+            <div className="relative flex flex-col justify-between gap-10 overflow-hidden bg-blue p-8 md:p-10">
+              <div>
+                <h2 className="mb-3 text-2xl font-extrabold leading-tight tracking-tight text-white md:text-4xl">
+                  Let&apos;s create something amazing together.
+                </h2>
+                <p className="max-w-sm text-sm leading-relaxed text-white/90 md:text-base">
+                  Always open to new opportunities, collaborations, and design
+                  conversations.
+                </p>
               </div>
+              <div className="flex gap-1.5" aria-hidden="true">
+                <span className="h-1.5 w-10 rounded-full bg-white" />
+                <span className="h-1.5 w-6 rounded-full bg-sun" />
+                <span className="h-1.5 w-3 rounded-full bg-coral" />
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-center gap-3 p-6 md:p-8">
+              {[
+                {
+                  label: "Email",
+                  value: "aileenjeha@gmail.com",
+                  href: "mailto:aileenjeha@gmail.com",
+                  icon: <IconMail />,
+                  external: false,
+                },
+                {
+                  label: "LinkedIn",
+                  value: "linkedin.com/in/aileen-josephine-halim/",
+                  href: "https://www.linkedin.com/in/aileen-josephine-halim/",
+                  icon: <IconLinkedin />,
+                  external: true,
+                },
+              ].map((c) => (
+                <a
+                  key={c.label}
+                  href={c.href}
+                  {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="group flex items-center gap-4 rounded-md border border-line px-4 py-4 transition-colors duration-200 hover:border-blue hover:bg-blue-soft"
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded bg-blue-soft text-blue-dark transition-colors group-hover:bg-blue group-hover:text-white">
+                    {c.icon}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-bold uppercase tracking-wider text-text-muted">
+                      {c.label}
+                    </p>
+                    <p className="truncate text-sm font-semibold text-foreground">
+                      {c.value}
+                    </p>
+                  </div>
+                  <span className="text-text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-dark">
+                    <IconArrowUpRight />
+                  </span>
+                </a>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
       {/* ━━━ FOOTER ━━━ */}
-      <footer className="bg-blue-soft">
-        <div className="mx-auto max-w-5xl px-10 pt-12 pb-14">
+      <footer className="border-t border-line">
+        <div className="mx-auto max-w-[67rem] px-6 pt-8 pb-8">
           {/* Top row — branding left, socials right */}
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-10">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
             <div className="flex items-center gap-4">
-              <div className="h-12 w-12 rounded-full border-2 border-blue-light overflow-hidden flex-shrink-0">
+              <div className="h-12 w-12 rounded-full border border-line overflow-hidden flex-shrink-0">
                 <img
-                  src="/foto-1.png"
+                  src="/opt/foto-1.webp"
                   alt="Aileen"
                   className="h-full w-full object-cover scale-[2]"
                   style={{ objectPosition: "20% 1%" }}
@@ -1239,8 +1064,8 @@ export default function Home() {
               </div>
               <div>
                 <p
-                  className="text-base font-bold text-blue"
-                  style={{ fontFamily: "var(--font-figtree)" }}
+                  className="text-base font-bold text-foreground"
+                  style={{ fontFamily: "var(--font-jakarta)" }}
                 >
                   Aileen Josephine Halim
                 </p>
@@ -1250,8 +1075,7 @@ export default function Home() {
             <div className="flex items-center gap-4">
               <a
                 href="mailto:aileenjeha@gmail.com"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-blue border-2 border-blue-light transition-all duration-200 hover:translate-x-[-2px] hover:translate-y-[-2px]"
-                style={{ boxShadow: "3px 3px 0 var(--blue-light)" }}
+                className="flex h-10 w-10 items-center justify-center rounded border border-[var(--line-strong)] text-foreground transition-colors duration-200 hover:border-blue hover:bg-blue-soft hover:text-blue-dark"
                 aria-label="Email"
               >
                 <IconMail />
@@ -1260,8 +1084,7 @@ export default function Home() {
                 href="https://www.linkedin.com/in/aileen-josephine-halim/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-blue border-2 border-blue-light transition-all duration-200 hover:translate-x-[-2px] hover:translate-y-[-2px]"
-                style={{ boxShadow: "3px 3px 0 var(--blue-light)" }}
+                className="flex h-10 w-10 items-center justify-center rounded border border-[var(--line-strong)] text-foreground transition-colors duration-200 hover:border-blue hover:bg-blue-soft hover:text-blue-dark"
                 aria-label="LinkedIn"
               >
                 <IconLinkedin />
@@ -1274,15 +1097,14 @@ export default function Home() {
             <div className="flex items-center gap-6">
               {[
                 { label: "Works", href: "#projects" },
-                { label: "About", href: "#about" },
                 { label: "Experience", href: "#experience" },
                 { label: "Contact", href: "#contact" },
               ].map((l) => (
                 <a
                   key={l.label}
                   href={l.href}
-                  className="text-sm text-text-muted transition-colors hover:text-blue"
-                  style={{ fontFamily: "var(--font-figtree)" }}
+                  className="text-sm text-text-muted transition-colors hover:text-blue-dark"
+                  style={{ fontFamily: "var(--font-jakarta)" }}
                 >
                   {l.label}
                 </a>
@@ -1290,7 +1112,7 @@ export default function Home() {
             </div>
             <p
               className="text-sm text-text-muted"
-              style={{ fontFamily: "var(--font-figtree)" }}
+              style={{ fontFamily: "var(--font-jakarta)" }}
             >
               &copy; 2026 Aileen Josephine Halim
             </p>
