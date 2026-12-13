@@ -6,7 +6,7 @@ interface WorkCardProps {
   tag: string;
   title: string;
   desc: string;
-  img: string;
+  img?: string;
   link?: string;
 }
 
@@ -20,7 +20,13 @@ export default function WorkCard({ color, badge, tag, title, desc, img, link }: 
   return (
     <div className={`card card-${color} flex flex-col`}>
       <div className="relative aspect-[16/9] w-full bg-blue-soft">
-        <Image src={img} alt={title} fill className="object-cover" />
+        {img ? (
+          <Image src={img} alt={title} fill sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" quality={90} className="object-cover" />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center text-3xl font-extrabold tracking-tight text-blue/60">
+            {title}
+          </div>
+        )}
       </div>
       <div className="flex flex-1 flex-col p-4">
         <span className={`badge ${badge} w-fit`}>{tag}</span>

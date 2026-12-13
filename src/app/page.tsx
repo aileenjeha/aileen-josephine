@@ -74,6 +74,33 @@ function SectionTag({ children, color = "purple" }: { children: React.ReactNode;
 /* ─── Data ─── */
 const caseStudies = [
                   {
+                    title: "Tuddy",
+                    desc: "Tuddy is a VDOT-based mobile app that helps tuberculosis patients in Indonesia complete their 6-month treatment. Designed for GEMASTIK 2026 UX Design, it features video-verified medication intake, progress tracking, side-effect reporting, an AI assistant, and an anonymous patient community.",
+                    tag: "Case Study · Competition",
+                    badge: "badge-blue",
+                    color: "blue",
+                    img: "/opt/works-tuddy-hd.webp",
+                    link: "https://drive.google.com/file/d/1oAOFF5os6y7RqlG03c5olm6ksD7c1YeE/view?usp=sharing",
+                  },
+                  {
+                    title: "TraceBin",
+                    desc: "TraceBin is a civic tech mobile app that helps people in Indonesia identify and dispose of hazardous household waste through camera scanning, drop point maps, pickup scheduling, and rewards. Designed for I/O Festival 2026 UI/UX Design by Universitas Tarumanagara.",
+                    tag: "Case Study · Competition",
+                    badge: "badge-yellow",
+                    color: "yellow",
+                    img: "/opt/works-tracebin-hd.webp",
+                    link: "https://drive.google.com/file/d/1e73DQedOsuDIG1NgxEm-Ioq549lJn7TS/view?usp=sharing",
+                  },
+                  {
+                    title: "TemanRawat",
+                    desc: "TemanRawat is a mobile app that supports informal family caregivers in Indonesia who care for elderly or chronically ill relatives. Designed for the INFEST XI 2025 UI/UX Design competition by Universitas Syiah Kuala, it features caregiver community forums, consultations with experts, an AI-powered mood journal, and private chat to reduce isolation and prevent burnout.",
+                    tag: "Case Study · Competition",
+                    badge: "badge-green",
+                    color: "green",
+                    img: "/opt/works-temanrawat-hd.webp",
+                    link: "https://drive.google.com/file/d/1rtbKO6J-hq2clBcyzPatLu3t4zQgdAN3/view?usp=sharing",
+                  },
+                  {
                     title: "ReFood",
                     desc: "ReFood is a mobile app that significantly reduces food waste in Indonesia by efficiently redistributing surplus food to those in need through a tech-driven, socially impactful, and user-centered solution, designed for UXVidia (UI/UX Competition at Arkavidia 9.0 ITB).",
                     tag: "Case Study · Competition",
@@ -130,6 +157,14 @@ const caseStudies = [
                 ];
 
 const projects = [
+                  {
+                    title: "Agrify",
+                    desc: "Agrify is an AI- and IoT-powered mobile app that helps Indonesian farmers reduce post-harvest losses through sensor-based crop grading, a marketplace, and partners who turn imperfect produce into new income. Designed for TECHFEST 2025 UI/UX Design Competition by BINUS University.",
+                    tag: "Project · Competition",
+                    badge: "badge-yellow",
+                    color: "yellow",
+                    img: "/opt/works-agrify-hd.webp",
+                  },
                   {
                     title: "GreenManager",
                     desc: "GreenManager is a mobile app designed for the UI/UX Competition at UI DigiTalk 2024, utilizing AI and IoT to address greenhouse challenges through real-time monitoring, AI-driven automation for optimal growth, reduced resource use, predictive insights, and streamlined operations.",
@@ -265,6 +300,41 @@ const websites = [
 
 const mobileApps = [
                   {
+                    title: "Tuddy",
+                    desc: "Tuddy is a VDOT-based mobile app that helps tuberculosis patients in Indonesia complete their 6-month treatment. Designed for GEMASTIK 2026 UX Design, it features video-verified medication intake, progress tracking, side-effect reporting, an AI assistant, and an anonymous patient community.",
+                    tag: "Case Study · Competition",
+                    badge: "badge-blue",
+                    color: "blue",
+                    img: "/opt/works-tuddy-hd.webp",
+                    link: "https://drive.google.com/file/d/1oAOFF5os6y7RqlG03c5olm6ksD7c1YeE/view?usp=sharing",
+                  },
+                  {
+                    title: "TraceBin",
+                    desc: "TraceBin is a civic tech mobile app that helps people in Indonesia identify and dispose of hazardous household waste through camera scanning, drop point maps, pickup scheduling, and rewards. Designed for I/O Festival 2026 UI/UX Design by Universitas Tarumanagara.",
+                    tag: "Case Study · Competition",
+                    badge: "badge-yellow",
+                    color: "yellow",
+                    img: "/opt/works-tracebin-hd.webp",
+                    link: "https://drive.google.com/file/d/1e73DQedOsuDIG1NgxEm-Ioq549lJn7TS/view?usp=sharing",
+                  },
+                  {
+                    title: "TemanRawat",
+                    desc: "TemanRawat is a mobile app that supports informal family caregivers in Indonesia who care for elderly or chronically ill relatives. Designed for the INFEST XI 2025 UI/UX Design competition by Universitas Syiah Kuala, it features caregiver community forums, consultations with experts, an AI-powered mood journal, and private chat to reduce isolation and prevent burnout.",
+                    tag: "Case Study · Competition",
+                    badge: "badge-green",
+                    color: "green",
+                    img: "/opt/works-temanrawat-hd.webp",
+                    link: "https://drive.google.com/file/d/1rtbKO6J-hq2clBcyzPatLu3t4zQgdAN3/view?usp=sharing",
+                  },
+                  {
+                    title: "Agrify",
+                    desc: "Agrify is an AI- and IoT-powered mobile app that helps Indonesian farmers reduce post-harvest losses through sensor-based crop grading, a marketplace, and partners who turn imperfect produce into new income. Designed for TECHFEST 2025 UI/UX Design Competition by BINUS University.",
+                    tag: "Project · Competition",
+                    badge: "badge-yellow",
+                    color: "yellow",
+                    img: "/opt/works-agrify-hd.webp",
+                  },
+                  {
                     title: "ReFood",
                     desc: "ReFood is a mobile app that significantly reduces food waste in Indonesia by efficiently redistributing surplus food to those in need through a tech-driven, socially impactful, and user-centered solution, designed for UXVidia (UI/UX Competition at Arkavidia 9.0 ITB).",
                     tag: "Case Study · Competition",
@@ -352,6 +422,22 @@ const mobileApps = [
                 ];
 
 const graphics = [
+                  {
+                    title: "Studenia",
+                    desc: "Studenia is an online tutoring platform in Indonesia that prepares students for state university admissions (UTBK SNBT), official service schools, and the Academic Ability Test (TKA), featuring live classes, 24/7 class recordings, e-books, try-outs, and mentorship, where I contributed as a contract-based Instagram Feed Designer.",
+                    tag: "Graphic Design · Contract",
+                    badge: "badge-pink",
+                    color: "pink",
+                    img: "/opt/works-studenia-hd.webp",
+                  },
+                  {
+                    title: "Acsent",
+                    desc: "Acsent is an AI-powered online test-prep platform for IELTS and TOEFL ITP by PT Acsent Lingua Global, featuring video lessons, AI-scored speaking and writing practice, mock tests, an AI tutor, and live tutoring classes, where I contributed as a contract-based Instagram Feed Designer.",
+                    tag: "Graphic Design · Contract",
+                    badge: "badge-purple",
+                    color: "purple",
+                    img: "/opt/works-acsent-hd.webp",
+                  },
                   {
                     title: "IOC",
                     desc: "Indonesia Organizations Chamber (IOC) is part of Magna Partners, a platform that empowers youth-led organizations through leadership programs, partnerships, and stakeholder connections — where I serve as a Creative Associate, designing Instagram feeds, stories, and visual documents.",
@@ -643,7 +729,7 @@ const awardsRest = [
                 ];
 
 type WorkItem = React.ComponentProps<typeof WorkCard>;
-const featured = ["TenagaKu", "BeSafe", "ReFood", "Beasigma", "Fleet Management System", "IOC"].map(
+const featured = ["Tuddy", "TraceBin", "TemanRawat", "Beasigma", "Fleet Management System", "IOC"].map(
   (t) => [...caseStudies, ...projects, ...graphics].find((p) => p.title === t)!
 );
 
@@ -767,7 +853,7 @@ export default function Home() {
                 href="https://drive.google.com/file/d/1u2DaQrLNqHahChN8bGh4IOtGJaWK4roL/view"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-outline !px-4 !py-2 text-[13px]"
+                className="btn-outline inline-flex items-center leading-normal !px-4 !py-2 !text-[13px] !rounded"
               >
                 <span className="inline-flex items-center gap-2">
                   View Detailed Portfolio{" "}
