@@ -941,13 +941,46 @@ export default function Home() {
 
             {/* Awards */}
             <div className="space-y-4">
+              <Card color="blue">
+                <div className="grid md:grid-cols-[240px_1fr]">
+                  <div className="relative min-h-[170px] self-stretch overflow-hidden bg-blue-soft md:min-h-[200px]">
+                    <PhotoSlideshow
+                      photos={[
+                        "/opt/astra-1.webp",
+                        "/opt/astra-2.webp",
+                        "/opt/astra-3.webp",
+                        "/opt/astra-4.webp",
+                      ]}
+                      positions={["50% 40%", "50% 75%", "50% 50%", "50% 50%"]}
+                      interval={3000}
+                      alt="Astra1st 2026 Scholarship"
+                      minHeight="100%"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="text-lg font-bold text-foreground">
+                      Astra1st 2026 Scholarship
+                    </h3>
+                    <p className="mt-1 text-[13px] font-bold text-text-secondary">
+                      PT Astra International Tbk
+                    </p>
+                    <hr className="my-3 border-t border-line" />
+                    <p className="text-[13px] leading-relaxed text-text-secondary">
+                      Selected as 1 of 33 awardees nationwide from 10,000+
+                      applicants (~0.33% acceptance rate) and built AMDC Pocket,
+                      a digital library for Astra Motor Development Center, as
+                      UI/UX designer and front-end developer.
+                    </p>
+                  </div>
+                </div>
+              </Card>
               {awardsSorted.map((a, i) => (
                 <Fragment key={a.comp}>
                   <ExpandAwardCard {...a} />
                   {i === 3 && (
                     <Card color="pink">
                       <div className="grid md:grid-cols-[240px_1fr]">
-                        <div className="relative min-h-[170px] self-stretch overflow-hidden bg-blue-soft">
+                        <div className="relative min-h-[170px] self-stretch overflow-hidden bg-blue-soft md:min-h-[200px]">
                           <Image
                             src="/opt/bakti-bca.webp"
                             alt="Bakti BCA Scholarship"
@@ -957,11 +990,14 @@ export default function Home() {
                           />
                         </div>
                         <div className="p-5">
-                          <span className="badge badge-pink">Bakti BCA 2025</span>
-                          <h3 className="mt-2 text-lg font-bold text-foreground">
+                          <h3 className="text-lg font-bold text-foreground">
                             Bakti BCA Scholarship Awardee
                           </h3>
-                          <p className="mt-2 text-[13px] leading-relaxed text-text-secondary">
+                          <p className="mt-1 text-[13px] font-bold text-text-secondary">
+                            PT Bank Central Asia Tbk
+                          </p>
+                          <hr className="my-3 border-t border-line" />
+                          <p className="text-[13px] leading-relaxed text-text-secondary">
                             Awarded a merit-based scholarship for academic
                             excellence, leadership potential, and active
                             contribution to student communities after a rigorous

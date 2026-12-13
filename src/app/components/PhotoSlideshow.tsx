@@ -12,6 +12,7 @@ interface PhotoSlideshowProps {
   className?: string;
   minHeight?: string;
   objectFit?: "cover" | "contain";
+  positions?: string[];
 }
 
 export default function PhotoSlideshow({
@@ -21,6 +22,7 @@ export default function PhotoSlideshow({
   className = "",
   minHeight = "320px",
   objectFit = "cover",
+  positions,
 }: PhotoSlideshowProps) {
   const [current, setCurrent] = useState(0);
 
@@ -39,6 +41,7 @@ export default function PhotoSlideshow({
           src={src}
           alt={`${alt} ${i + 1}`}
           fill
+          style={positions?.[i] ? { objectPosition: positions[i] } : undefined}
           className={`${objectFit === "contain" ? "object-contain" : "object-cover"} transition-opacity duration-700 ${
             i === current ? "opacity-100" : "opacity-0"
           }`}

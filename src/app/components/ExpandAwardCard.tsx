@@ -37,7 +37,7 @@ export default function ExpandAwardCard({
   return (
     <div className={`card card-${color}`}>
       <div className="grid md:grid-cols-[240px_1fr]">
-        <div className="relative min-h-[170px] self-stretch overflow-hidden bg-blue-soft">
+        <div className="relative min-h-[170px] self-stretch overflow-hidden bg-blue-soft md:min-h-[200px]">
           {slideshow ? (
             slideshow.map((src, i) => (
               <Image key={src} src={src} alt={`${project} ${i + 1}`} fill sizes="240px" className={`object-cover transition-opacity duration-700 ${i === current ? "opacity-100" : "opacity-0"}`} />
