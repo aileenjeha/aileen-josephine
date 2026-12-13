@@ -754,11 +754,20 @@ const awardsSorted = awardOrder.map(
   (p) => [...awardsTop, ...awardsRest].find((a) => a.project === p)!
 );
 
+/* One tag colour per kind of work: website = blue, mobile = yellow, graphic = coral */
+const websiteTitles = new Set(websites.map((w) => w.title));
+const graphicTitles = new Set(graphics.map((g) => g.title));
+function kindOf(title: string) {
+  if (websiteTitles.has(title)) return { badge: "badge-blue", color: "blue" };
+  if (graphicTitles.has(title)) return { badge: "badge-pink", color: "pink" };
+  return { badge: "badge-green", color: "green" };
+}
+
 function WorkGrid({ items }: { items: WorkItem[] }) {
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {items.map((p) => (
-        <WorkCard key={p.title} {...p} />
+        <WorkCard key={p.title} {...p} {...kindOf(p.title)} />
       ))}
     </div>
   );
@@ -1045,7 +1054,7 @@ export default function Home() {
                   </div>
                   <div className="p-5">
                     <h3 className="text-lg font-bold text-foreground">
-                      Astra1st 2026 Scholarship
+                      Astra1st 2026 Scholarship Awardee
                     </h3>
                     <p className="mt-1 text-[13px] font-bold text-text-secondary">
                       PT Astra International Tbk
